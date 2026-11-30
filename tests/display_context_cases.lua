@@ -115,7 +115,7 @@ test("actual native Core version is accepted",function()
     x=fixture({game=DISPLAY_NATIVE_CORE_VERSION,build=DISPLAY_NATIVE_CORE_BUILD_VERSION})
  end
  x:tick();eq(x.D.enabled,true)
- eq(x.D.compatRevision,"deferred-render-chain-6");eq(x.D.gameVersion,DISPLAY_NATIVE_CORE_VERSION);eq(x.D.gameBuild,DISPLAY_NATIVE_CORE_BUILD_VERSION)
+ eq(x.D.compatRevision,"deferred-render-chain-7");eq(x.D.gameVersion,DISPLAY_NATIVE_CORE_VERSION);eq(x.D.gameBuild,DISPLAY_NATIVE_CORE_BUILD_VERSION)
  check(x.logs[#x.logs]:find("display context ready",1,true)~=nil,"installation evidence")
 end)
 test("equivalent explicit old short version representation is accepted",function()
@@ -376,6 +376,39 @@ test("CleanUI 2.10.7 unknown callbacks, wrappers and row integrations keep immed
 end)
 test("CleanUI 2.10.7 reading callback replacement revokes a running display scope",function()
  local x=latest();x:tick();eq(x.D.enabled,true)
+ CleanUI_HasBeenReadDrawVisibleMarks=function()end
+ x.class.renderdetails();eq(x.D.enabled,false);eq(x.R.displayDepth,0)
+end)
+local function current(options)
+ local values={cleanVersion="2.10.8",searchVersion="0.1.4-rc.6",perfVersion="1.2.7",
+     proxVersion="1.0.6",helperLine=404,readingLine=224,readingCallback=true}
+ for key,value in pairs(options or {})do values[key]=value end
+ return newer(values,true)
+end
+test("CleanUI 2.10.8 accepts only the reviewed base, transfer, proximity and search entry points",function()
+ for _,spec in ipairs({
+     {source=CLEANNEW,rendererLine=5678,label="CleanUI-2.10.8"},
+     {source=PERF,rendererLine=456,label="InventoryTransferPerformance-1.2.7/CleanUI-2.10.8"},
+     {source=PROX,rendererLine=238,label="SuQingUIInteractionFixes-1.0.6/CleanUI-2.10.8"},
+     {source=SEARCH,rendererLine=376,label="SuQingSearchEnhancement-0.1.4-rc.6/CleanUI-2.10.8"},
+ }) do
+     local x=current(spec);x:tick();eq(x.D.enabled,true,x.D.reason);eq(x.D.source,spec.label)
+     eq(x.class._cleanUIHasBeenReadWrapper,nil)
+ end
+end)
+test("CleanUI 2.10.8 unknown callbacks, wrappers and row integrations keep immediate settlement",function()
+ for _,options in ipairs({
+     {readingCallback=false}, {readingSource="C:/unknown/CleanUI_HasBeenReadCompat.lua"},
+     {readingLine=212}, {source=HBR,rendererLine=283,overlayMarker=true,cleanOriginal=CLEANNEW},
+     {helperLine=398}, {searchVersion="0.1.4-rc.4"}, {perfVersion="1.2.5"}, {proxVersion="1.0.4"},
+     {activeMods={P4HasBeenRead=true,EURY_CONTAINERS=true}},
+     {activeMods={P4HasBeenRead=true,["\\ProjectExile"]=true}},
+ }) do
+     local x=current(options);x:tick();eq(x.D.enabled,false);eq(x.class.renderdetails,x.prior)
+ end
+end)
+test("CleanUI 2.10.8 reading callback replacement revokes a running display scope",function()
+ local x=current();x:tick();eq(x.D.enabled,true)
  CleanUI_HasBeenReadDrawVisibleMarks=function()end
  x.class.renderdetails();eq(x.D.enabled,false);eq(x.R.displayDepth,0)
 end)

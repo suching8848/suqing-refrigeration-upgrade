@@ -26,5 +26,10 @@
     "steamcmd_anonymous_download": true,
     "every_downloaded_file_sha256_matches_frozen_content": true,
     "existing_title_preview_gallery_tags_visibility_dependencies_preserved": true
+  },
+  "additional_offline_regressions": {
+    "cases": 9,
+    "checks": 385,
+    "revision": "deferred-render-chain-7"
   }
 }

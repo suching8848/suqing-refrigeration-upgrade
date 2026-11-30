@@ -42,14 +42,14 @@ eq(D.prior,prior,'captures actual completed Search wrapper')
 eq(D.rendererSource,expectedSource,'observed source is actual native closure file')
 eq(tonumber(D.rendererLine),expectedLine,'observed native first line retained')
 eq(D.orderingHelper,SuQingSearch.Ordering.render,'captures actual complete Ordering helper')
-local expectedVersion='0.1.4-rc.5'
+local expectedVersion='0.1.4-rc.6'
 check(D.source:find('SuQingSearchEnhancement-'..expectedVersion,1,true)~=nil,'native selected Search version accepted')
 local displayRenderer=ISInventoryPane.renderdetails
 local readingCallback=CleanUI_HasBeenReadDrawVisibleMarks
 check(type(readingCallback)=='function','actual CleanUI reading-mark callback is present')
 check(CleanUI_HasBeenReadInstall(),'actual CleanUI callback installer can rerun')
 eq(CleanUI_HasBeenReadDrawVisibleMarks,readingCallback,'reading callback identity is stable at reinstallation')
-eq(getFirstLineOfClosure(readingCallback),212,'native reading callback first line')
+eq(getFirstLineOfClosure(readingCallback),224,'native reading callback first line')
 eq(ISInventoryPane.renderdetails,displayRenderer,'overlay reinstallation respects the completed display wrapper')
 eq(ISInventoryPane._cleanUIHasBeenReadWrapper,nil,'display keeps the direct reading callback')
 local overlayBefore=Chain.overlayCalls
