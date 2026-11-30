@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 1.0.0-rc.2-perf.8 · 2026-11-30
+
+冷藏显示链更新至 deferred-render-chain-7，支持 CleanUI 2.10.8。
+
+The deferred-render-chain-7 display update supports CleanUI 2.10.8.
+
 ## 1.0.0-rc.2-perf.8 · deferred-render-chain-6
 
 适配 B42.22.2 上 CleanUI 2.10.7 的库存渲染和阅读标记回调。冷藏显示合并仅在通过来源检查的包装组合启用。

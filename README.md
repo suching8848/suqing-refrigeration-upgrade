@@ -1,6 +1,10 @@
 # 蘇清的冷藏升级模组 / SuQing’s Refrigeration Upgrades Mod
 
-[中文](README.md) · [English](README.en.md)
+[简体中文](README.md) · [English](README.en.md)
+
+## 1.0.0-rc.2-perf.8 · 2026-11-30
+
+冷藏显示链更新至 deferred-render-chain-7，支持 CleanUI 2.10.8。 已完成 B42.22.2 单人离线检查，本轮交互待进档验收。
 
 Project Zomboid **Build 42.21 / 42.22.2 单人候选版 1.0.0-rc.2-perf.8**。Mod ID：`SuQingRefrigerationUpgrade_4221`。
 

@@ -1,2 +1,6 @@
-1.0.0-rc.2-perf.8 · 适配 B42.22.2 单人 CleanUI 2.10.7 库存渲染及阅读标记回调，更新已审核的库存包装组合。
-1.0.0-rc.2-perf.8 · Supports CleanUI 2.10.7 inventory drawing and reading marks on B42.22.2 single-player, with updated reviewed inventory wrappers.
+1.0.0-rc.2-perf.8 · 2026-11-30
+冷藏显示链更新至 deferred-render-chain-7，支持 CleanUI 2.10.8。
+已完成离线核验，游戏内验收按各功能记录。
+
+The deferred-render-chain-7 display update supports CleanUI 2.10.8.
+Checked offline. See the module guides for gameplay verification.

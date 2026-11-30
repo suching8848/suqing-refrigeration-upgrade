@@ -7,7 +7,7 @@ C.Display=C.Display or {}
 local D=C.Display
 if D.loaded then return D end
 D.loaded=true
-D.compatRevision="deferred-render-chain-6"
+D.compatRevision="deferred-render-chain-7"
 D.enabled=false
 D.attempted=false
 D.normalTicks=0
@@ -68,7 +68,9 @@ local reviewedCleanUI4222 = {
     ["2.10.6"]={performance="1.2.5", proximity="1.0.4", search="0.1.4-rc.4",
         performanceLine=449, proximityLine=230, searchLine=376, orderingLine=398},
     ["2.10.7"]={performance="1.2.6", proximity="1.0.5", search="0.1.4-rc.5",
-        performanceLine=456, proximityLine=238, searchLine=376, orderingLine=401},
+        performanceLine=456, proximityLine=238, searchLine=376, orderingLine=401, readingLine=212},
+    ["2.10.8"]={performance="1.2.7", proximity="1.0.6", search="0.1.4-rc.6",
+        performanceLine=456, proximityLine=238, searchLine=376, orderingLine=404, readingLine=224},
 }
 
 local function reviewedRenderer(fn)
@@ -104,7 +106,7 @@ local function reviewedRenderer(fn)
         return nil,"unsupported CleanUI version"
     end
     local hasLegacyOverlay=newer and cleanVersion=="2.10.6"
-    local hasReadingCallback=newer and cleanVersion=="2.10.7"
+    local hasReadingCallback=chain and chain.readingLine~=nil
     local cleanBranch=newer and "42.22" or "42.19"
     local performanceVersion=chain and chain.performance or "1.2.2"
     local proximityVersion=chain and chain.proximity or "1.0.1"
@@ -154,7 +156,7 @@ local function reviewedRenderer(fn)
             local draw=rawget(_G,"CleanUI_HasBeenReadDrawVisibleMarks")
             local drawOk,drawSource=pcall(getFilenameOfClosure,draw)
             local drawLineOk,drawLine=pcall(getFirstLineOfClosure,draw)
-            if type(draw)~="function" or not drawOk or not drawLineOk or drawLine~=212
+            if type(draw)~="function" or not drawOk or not drawLineOk or drawLine~=chain.readingLine
                 or normalized(drawSource)~=reviewedDirs.CleanUI.."/media/lua/client/patch/cleanui_hasbeenreadcompat.lua" then
                 return nil,"unreviewed CleanUI reading callback"
             end
