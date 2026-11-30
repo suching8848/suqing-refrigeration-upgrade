@@ -1,0 +1,30 @@
+{
+  "app_id": 108600,
+  "publishedfileid": "3832223788",
+  "slug": "refrigeration-upgrade",
+  "version": "1.0.0-rc.2-perf.8",
+  "workshop_visibility": "public",
+  "source_commit": "7b1220a1dc7671c6b7b98a21460749dfbdbc48f7",
+  "previous_version": "1.0.0-rc.2-perf.8",
+  "previous_tree_sha256": "da54d5ef3884d2b1db7e9b95740b7809ffc774cc87a1495e38790f63ecf19ef7",
+  "previous_workshop_manifest": "6108587583683751744",
+  "workshop_manifest": "4072604375626811347",
+  "mod_versions": {
+    "SuQingRefrigerationUpgrade_4221": "1.0.0-rc.2-perf.8"
+  },
+  "content_tree_sha256": "a9ab2c76fa35876f2dcc55fa0bdbc62e81a190d1bd68b97a5f9fbe21f11c1f62",
+  "files": 28,
+  "content_bytes": 649897,
+  "description_sha256": "b85467d7aeb673b707b233007f76c9d66c977d3447b56bbcd39d8a75604c1fdc",
+  "note_sha256": "f83c3756b69ac2a3897d16077d4b1e6dc22655a5a6fb7064ee37c6aa3701cb2d",
+  "steam_submit_result": 1,
+  "verified_at_bjt": "2026-11-30T11:06:05+08:00",
+  "steam_updated_at_bjt": "2026-11-30T11:03:30+08:00",
+  "verification": {
+    "native_uncached": true,
+    "public_api": true,
+    "steamcmd_anonymous_download": true,
+    "every_downloaded_file_sha256_matches_frozen_content": true,
+    "existing_title_preview_gallery_tags_visibility_dependencies_preserved": true
+  }
+}

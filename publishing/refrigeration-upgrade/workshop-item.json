@@ -15,36 +15,40 @@
   "visibility": "public",
   "public": true,
   "target_visibility_value": 0,
-  "content_tree_sha256": "da54d5ef3884d2b1db7e9b95740b7809ffc774cc87a1495e38790f63ecf19ef7",
-  "content_bytes": 649689,
+  "content_tree_sha256": "a9ab2c76fa35876f2dcc55fa0bdbc62e81a190d1bd68b97a5f9fbe21f11c1f62",
+  "content_bytes": 649897,
   "content_file_count": 28,
   "required_workshop_ids": [],
   "actual_workshop_children": [],
   "preview_policy": "file",
   "actual_preview_bytes": 395283,
-  "recorded_at_bjt": "2026-11-18T03:07:23.9239988+08:00",
-  "verified_at_bjt": "2026-11-18T03:07:22.984415+08:00",
+  "recorded_at_bjt": "2026-11-30T11:03:32+08:00",
+  "verified_at_bjt": "2026-11-30T11:03:32+08:00",
   "identity_policy": "Reuse this Workshop item for future updates; never recreate it because an update or visibility change failed.",
-  "verification_scope": "Native success plus exact text, metadata tree hash, content-byte total, tags and preview presence; not a remote per-file SHA download.",
+  "verification_scope": "Uncached SteamUGC readback, public API and SHA-256 for every independently downloaded SteamCMD file.",
   "github_repository": "https://github.com/suching8848/suqing-refrigeration-upgrade",
   "mod_versions": {
     "SuQingRefrigerationUpgrade_4221": "1.0.0-rc.2-perf.8"
   },
   "tags": [
     "Build 42",
-    "Items",
     "Clothing/Armor",
+    "Items",
     "QOL"
   ],
   "uploaded_verified_private": false,
   "previous_publication_summary": {
     "version": "1.0.0-rc.2-perf.8",
-    "visibility": "public",
-    "content_tree_sha256": "33cdd6b6a70af71220116434da55e80b8b9760a10a405fcda7b38a036a1f3026",
-    "verified_at_bjt": "2026-11-15T18:26:02.196783+08:00"
+    "content_tree_sha256": "da54d5ef3884d2b1db7e9b95740b7809ffc774cc87a1495e38790f63ecf19ef7",
+    "manifest": "6108587583683751744",
+    "record_commit": "e974a7287afe12e867e9165b08d028d859cd6896",
+    "record_file": "publishing/refrigeration-upgrade/workshop-item.json"
   },
-  "display_compatibility_revision": "deferred-render-chain-6",
-  "source_git_commit": "6ea63bd9b95c5003ba0aec162af8e6a58e6d94ce",
+  "display_compatibility_revision": "deferred-render-chain-7",
+  "source_git_commit": "7b1220a1dc7671c6b7b98a21460749dfbdbc48f7",
   "public_api_readback_verified": true,
-  "workshop_updated_at_bjt": "2026-11-18T03:07:05.0000000+08:00"
+  "workshop_updated_at_bjt": "2026-11-30T11:03:30+08:00",
+  "uploaded_verified_public": true,
+  "workshop_manifest": "4072604375626811347",
+  "native_verification": "publishing/refrigeration-upgrade/verification-20261130.json"
 }

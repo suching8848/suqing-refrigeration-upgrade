@@ -4,6 +4,8 @@
 
 ## 1.0.0-rc.2-perf.8 · 2026-11-30
 
+已发布 1.0.0-rc.2-perf.8。从 Steam 下载的 28 个文件均与发布包一致。[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [核验记录](publishing/refrigeration-upgrade/verification-20261130.json)
+
 冷藏显示链更新至 deferred-render-chain-7，支持 CleanUI 2.10.8。 已完成 B42.22.2 单人离线检查，本轮交互待进档验收。
 
 Project Zomboid **Build 42.21 / 42.22.2 单人候选版 1.0.0-rc.2-perf.8**。Mod ID：`SuQingRefrigerationUpgrade_4221`。

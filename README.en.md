@@ -4,6 +4,8 @@
 
 ## 1.0.0-rc.2-perf.8 · 2026-11-30
 
+Public release 1.0.0-rc.2-perf.8. All 28 downloaded files matched the release package. [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [Verification](publishing/refrigeration-upgrade/verification-20261130.json)
+
 The deferred-render-chain-7 display update supports CleanUI 2.10.8. Offline checks cover Build 42.22.2 single-player. The new interactions await in-game confirmation.
 
 Project Zomboid **Build 42.21 / 42.22.2 single-player candidate 1.0.0-rc.2-perf.8**. Mod ID: `SuQingRefrigerationUpgrade_4221`.
