@@ -2,6 +2,20 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-15
+
+[3832223788 · 1.0.0-rc.2-perf.8+b42.23.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [SHA-256](publishing/42.23.0-3832223788.json)
+
+[3834960443 · 0.1.0-rc.2+b42.23.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3834960443) · [SHA-256](publishing/42.23.0-3834960443.json)
+
+新增 42.23.0 分支，保留旧版分支与 Mod ID。适配 CleanUI 2.10.10 与搜索增强 rc.9。已离线检查版本选择、Lua 编译和配置，实机待验收。
+
+新增 42.23.0 分支，保留旧版分支与 Mod ID。需 ZombieBuddy 2.3.4、冷藏升级 perf.8 和新 JAR 批准。已离线检查版本选择、Lua 编译和配置，实机待验收。
+
+[分支文件清单](publishing/branches-42.23.0.json)列出工坊文件及校验值。完整安装包请使用上面的原工坊条目。部分资源和编译产物仅随工坊包分发。
+
+---
+
 ## 1.0.0-rc.2-perf.8 · 2026-11-30
 
 已发布 1.0.0-rc.2-perf.8。从 Steam 下载的 28 个文件均与发布包一致。[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [核验记录](publishing/refrigeration-upgrade/verification-20261130.json)

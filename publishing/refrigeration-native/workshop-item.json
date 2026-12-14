@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_id": 108600,
   "mod_id": "SuQingRefrigerationNative_4221",
-  "version": "0.1.0-rc.2",
+  "version": "0.1.0-rc.2+b42.23.0",
   "publishedfileid": "3834960443",
   "workshop_item_id": "3834960443",
   "workshop_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3834960443",
@@ -15,9 +15,9 @@
   "visibility": "public",
   "public": true,
   "target_visibility_value": 0,
-  "content_tree_sha256": "4ea137440d752ba7af1a2044631b83da721d36add1f83cb7d9e57843ed9c8549",
-  "content_bytes": 57154,
-  "content_file_count": 3,
+  "content_tree_sha256": "0c51d03fc6c6e6d783e317f52aefbebbe5e8551a27190710038e0b5288a2328b",
+  "content_bytes": 117867,
+  "content_file_count": 5,
   "required_workshop_ids": [
     "3832223788",
     "3619862853"
@@ -29,7 +29,7 @@
   "preview_policy": "none",
   "actual_preview_bytes": 0,
   "recorded_at_bjt": "2026-11-15T18:25:42.244795+08:00",
-  "verified_at_bjt": "2026-11-15T18:25:42.244795+08:00",
+  "verified_at_bjt": "2026-12-15 00:30:35",
   "identity_policy": "Reuse this Workshop item for future updates; never recreate it because an update or visibility change failed.",
   "verification_scope": "Native success plus exact text, metadata tree hash, content-byte total, tags and preview presence; not a remote per-file SHA download.",
   "github_repository": "https://github.com/suching8848/suqing-refrigeration-upgrade",
@@ -50,5 +50,12 @@
     "visibility": "private",
     "content_tree_sha256": "942f7e5943aaff05483e00ac402525f4d527e4d3194c5e4e0d9b823f0ee15172",
     "verified_at_bjt": "2026-11-07T06:54:10.233229+08:00"
-  }
+  },
+  "current_update_version": "0.1.0-rc.2+b42.23.0",
+  "current_publication": "publishing/42.23.0-3834960443.json",
+  "current_content_tree_sha256": "0c51d03fc6c6e6d783e317f52aefbebbe5e8551a27190710038e0b5288a2328b",
+  "current_mod_versions": {
+    "SuQingRefrigerationNative_4221": "0.1.0-rc.2"
+  },
+  "workshop_updated_at_bjt": "2026-12-15 00:29:41"
 }

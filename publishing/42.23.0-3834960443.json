@@ -1,0 +1,16 @@
+{
+  "app_id": 108600,
+  "workshop_id": "3834960443",
+  "version": "0.1.0-rc.2+b42.23.0",
+  "workshop_manifest": "4924178279503343009",
+  "content_tree_sha256": "0c51d03fc6c6e6d783e317f52aefbebbe5e8551a27190710038e0b5288a2328b",
+  "mod_versions": {
+    "SuQingRefrigerationNative_4221": "0.1.0-rc.2"
+  },
+  "content_bytes": 117867,
+  "content_file_count": 5,
+  "verified_at_bjt": "2026-12-15 00:30:35",
+  "published_at_bjt": "2026-12-15 00:29:41",
+  "anonymous_download_matches": true,
+  "in_game_tested": false
+}
