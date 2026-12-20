@@ -13,7 +13,7 @@ import java.util.*;
 public final class Bootstrap {
     public static final int API_VERSION=1;
     public static final String MOD_ID="SuQingRefrigerationNative_4221";
-    public static final String VERSION="0.1.0-rc.2";
+    public static final String VERSION="0.1.0-rc.4";
     private record ReviewedBuild(String version, String foodSha256, String stockJarSha256) { }
     private static final Map<String,ReviewedBuild> REVIEWED_BUILDS=Map.of(
             "42.21.0",new ReviewedBuild("42.21",
@@ -168,6 +168,8 @@ public final class Bootstrap {
         requireHook(hooks,"isFridge",boolean.class,container);
         requireHook(hooks,"isPowered",boolean.class,container);
         requireHook(hooks,"poweredForAge",boolean.class,container);
+        requireHook(hooks,"unpluggedForAge",boolean.class,container);
+        requireHook(hooks,"nomadRotSpeed",float.class,Object.class,float.class);
         requireHook(hooks,"beforeSave",void.class,food);
     }
     private static void requireHook(Class<?> owner,String name,Class<?> result,Class<?>...args) throws Exception {

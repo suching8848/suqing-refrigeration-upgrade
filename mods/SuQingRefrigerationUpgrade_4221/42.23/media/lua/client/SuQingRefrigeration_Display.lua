@@ -7,7 +7,7 @@ C.Display=C.Display or {}
 local D=C.Display
 if D.loaded then return D end
 D.loaded=true
-D.compatRevision="deferred-render-chain-8"
+D.compatRevision="deferred-render-chain-9"
 D.enabled=false
 D.attempted=false
 D.normalTicks=0
@@ -71,9 +71,14 @@ local reviewedCleanUI4222 = {
         performanceLine=456, proximityLine=238, searchLine=376, orderingLine=401, readingLine=212},
     ["2.10.8"]={performance="1.2.7", proximity="1.0.6", search="0.1.4-rc.6",
         performanceLine=456, proximityLine=238, searchLine=376, orderingLine=404, readingLine=224},
-    ["2.10.10"]={performance="1.2.8", proximity="1.0.8", search="0.1.4-rc.9",
-        performanceLine=456, proximityLine=236, searchLine=376, orderingLine=406, readingLine=224, baseLine=5766},
+    ["2.10.10"]={proximity="1.0.8", search="0.1.4-rc.9",
+        proximityLine=236, searchLine=376, orderingLine=406, readingLine=224, baseLine=5766},
 }
+
+-- B42.23 CleanUI 2.10.10. Pinyin 1.1.2 only changes recipe matching.
+-- Transfer 1.3.0 moves the renderer but still delegates draws and restores dirty state.
+local reviewedPinyin = {["1.1.1"]=true, ["1.1.2"]=true}
+local reviewedTransfer = {["1.2.8"]=456, ["1.3.0"]=585}
 
 local function reviewedRenderer(fn)
     if type(fn)~="function" or type(getFilenameOfClosure)~="function"
@@ -110,7 +115,8 @@ local function reviewedRenderer(fn)
     local hasLegacyOverlay=newer and cleanVersion=="2.10.6"
     local hasReadingCallback=chain and chain.readingLine~=nil
     local cleanBranch=newer and "42.23" or "42.19"
-    local performanceVersion=chain and chain.performance or "1.2.2"
+    local performanceVersion=newer and version("Codex_InventoryTransferPerformance_4221") or "1.2.2"
+    local performanceLine=newer and reviewedTransfer[performanceVersion] or nil
     local proximityVersion=chain and chain.proximity or "1.0.1"
     local searchVersion=chain and chain.search or "0.1.1"
     if newer and (CleanUI_SnakeUtilsRenderCompatInstalled
@@ -125,15 +131,19 @@ local function reviewedRenderer(fn)
     -- active participant's selected version and branch before opening the context.
     local reviewedDirs={}
     for _,entry in ipairs({{"CleanUI",cleanVersion,cleanBranch},
-        {"PinyinSearch_SafeSources_4221_LocalFix","1.1.1","42.23"},
-        {"Codex_InventoryTransferPerformance_4221",performanceVersion,"42.23"},
+        {"PinyinSearch_SafeSources_4221_LocalFix",newer and reviewedPinyin or "1.1.1","42.23"},
+        {"Codex_InventoryTransferPerformance_4221",newer and reviewedTransfer or performanceVersion,"42.23"},
         {"NeatUI_Equipment","1.0.2","42.20"},
         {"SuQingUIInteractionFixes",proximityVersion,"42.23"},
         {"SuQingSearchEnhancement",searchVersion,"42.23"}})do
         local activeOk,active=pcall(function()return mods:contains(entry[1]) or mods:contains("\\"..entry[1])end)
         if not activeOk then return nil,"active wrapper metadata unavailable" end
         if active then
-            if version(entry[1])~=entry[2] then return nil,"unsupported active "..entry[1] end
+            local actual=version(entry[1])
+            local expected=entry[2]
+            if not actual or not (actual==expected or (type(expected)=="table" and expected[actual])) then
+                return nil,"unsupported active "..entry[1].." "..tostring(actual)
+            end
             local dirOk,dir=pcall(function()
                 local info=getModInfoByID(entry[1]) or getModInfoByID("\\"..entry[1])
                 return normalized(info:getVersionDir())
@@ -231,12 +241,13 @@ local function reviewedRenderer(fn)
         end
         return nil,"unreviewed underlying CleanUI renderer"
     end
-    if ends(source,"/inventorytransferperformance_4221_local/42/media/lua/client/codex_inventorytransferperformance.lua") then
+    local transferFile="/media/lua/client/codex_inventorytransferperformance.lua"
+    local transferDir=reviewedDirs.Codex_InventoryTransferPerformance_4221
+    if (newer and transferDir and source==transferDir..transferFile)
+        or (not newer and ends(source,"/inventorytransferperformance_4221_local/42"..transferFile)) then
         local m=CodexInventoryTransferPerformance
-        local perfDir=reviewedDirs.Codex_InventoryTransferPerformance_4221
         if type(m)=="table" and m.installed==true and m.version==performanceVersion and clean
-            and (not newer or (perfDir and tonumber(D.rendererLine)==chain.performanceLine
-                and source==perfDir.."/media/lua/client/codex_inventorytransferperformance.lua")) then
+            and (not newer or (performanceLine and tonumber(D.rendererLine)==performanceLine)) then
             return "InventoryTransferPerformance-"..performanceVersion..cleanLabel
         end
         return nil,"unsupported inventory performance wrapper"

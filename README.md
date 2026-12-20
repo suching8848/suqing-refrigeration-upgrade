@@ -2,6 +2,20 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-20
+
+[1.0.0-rc.2-perf.8+chain.9](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [发布核验](publishing/42.23.0-3832223788.json)
+
+冷藏显示更新至 chain-9，适配 CleanUI 2.10.10、拼音搜索 1.1.2 和批量转移优化 1.3.0。Java 性能补丁仍为可选项。
+
+[0.1.0-rc.4](https://steamcommunity.com/sharedfiles/filedetails/?id=3834960443) · [发布核验](publishing/42.23.0-3834960443.json)
+
+可选原生冷藏组件 0.1.0-rc.4 增加 Nomadic Living 0.1.70 组合支持。需冷藏升级 perf.8 和 ZombieBuddy 2.3.4。重新批准 JAR 并重启。未通过校验时继续使用 Lua。
+
+Steam 匿名下载已逐文件核对。离线检查通过，实机待验。完整游戏文件从工坊获取。[分支清单](publishing/branches-42.23.0.json)
+
+## 历史版本及使用说明
+
 ## B42.23.0 · 2026-12-15
 
 [3832223788 · 1.0.0-rc.2-perf.8+b42.23.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [SHA-256](publishing/42.23.0-3832223788.json)

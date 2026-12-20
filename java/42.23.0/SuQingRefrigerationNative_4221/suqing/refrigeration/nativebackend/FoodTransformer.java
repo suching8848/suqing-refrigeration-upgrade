@@ -36,6 +36,54 @@ public final class FoodTransformer implements ClassFileTransformer {
         Map.entry("isInFridge(L"+CONTAINER+";)Z", "aea22e27c8b0af969306f6d188d2146bfcc4451d99b83e3bac0bc2fb2e505636"),
         Map.entry("save(Ljava/nio/ByteBuffer;Z)V", "e98262c6b9c6e7ebfd579a4811644424d133a87a8f2ac2e9ba2e411afe6deede"));
 
+    // 42.23.0 + PZO 6d60a4c1. Select the entire audited input, never a
+    // per-method combination of stock and optimized implementations.
+    // JVM retransformation may change pool indices, instruction offsets and method order.
+    private static String methodProfile(Scan scan) {
+        StringBuilder out = new StringBuilder();
+        scan.methods.forEach((k, code) -> out.append(k).append(':').append(code.access)
+            .append(':').append(code.hash()).append((char)10));
+        return sha256(out.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+    // PZO 6d60a4c1, Food.class SHA-256 266ef9f66de87ee11f9ee9ce3f2a90ffbfa54fde0276496f80fd2a0751a546f5.
+    // All 187 methods are checked as a unit. The JVM strips the Deprecated
+    // attribute of getBaseHungChange()F on retransformation, changing its
+    // ASM access flags from 131073 to 1. No instruction differs.
+    private static final Set<String> PZO_PROFILES = Set.of(
+        "5db0f90d2c0d41cd40ee504ddac80a1e99d95214504cb81350f8a9f3c6e59c81",
+        "b3119163ee710735ca8ba79723851341bc0dddbeca353255420f208716dbe005");
+    private static final Map<String,String> PZO_EXPECTED = Map.ofEntries(
+        Map.entry("finishupdate()Z", "98971dd8210bc7522adcec846fb516bfc56b13432a379f832a58020b732744b3"),
+        Map.entry("isFreezing()Z", "55aefd0608b3cc4777ba83b38a82c64484521fac3da4996404eb92da806afec0"),
+        Map.entry("isInFridge(Lzombie/inventory/ItemContainer;)Z", "aea22e27c8b0af969306f6d188d2146bfcc4451d99b83e3bac0bc2fb2e505636"),
+        Map.entry("isThawing()Z", "f13f14f3a1fb43cc676a3529b85459b78a21fb845feeaa27d6afd4feacdbfe38"),
+        Map.entry("save(Ljava/nio/ByteBuffer;Z)V", "e98262c6b9c6e7ebfd579a4811644424d133a87a8f2ac2e9ba2e411afe6deede"),
+        Map.entry("setAutoAge()V", "f4f4aa4f5c2cb66f55f8c0e9491eb2eef8b7ad11b84a8a8e44e3497b97c2155f"),
+        Map.entry("shouldPlayCookingSound()Z", "dc7c730d94e32a5178dd2104058ef0c687130608668ec7a56a0cb4885380ef3e"),
+        Map.entry("update()V", "cab0d1786071e03a50e8fa08dc063d62a68f997680137849161a856220785e9c"),
+        Map.entry("updateAge(Z)V", "74acc100a871c5dc78b7f5dbcebc46c7aace920ea34f6686bc35b4deab8474cb"),
+        Map.entry("updateFreezing(Lzombie/inventory/ItemContainer;F)V", "06832b89f4d202826375038332a10870111ff4205cde8a62af1ffcb52de7436b"),
+        Map.entry("updateTemperature()V", "e4d98304f3478eaadf61fa97600152e17d8c017723891b918424a934da7819af"));
+
+    // PZO 6d60a4c1, ZombieBuddy 2.3.4 and Nomadic Living 0.1.70.
+    // Exact post-advice profile of all 187 Food methods. The only executable
+    // differences are updateAge(Z), updateTemperature and getFoodRotSpeed.
+    private static final String NOMAD_PROFILE = "6ae376333c5b59b921e02adb873cbe305d3f959f653cc559d4a319a85a7a6b86";
+    private static final String NOMAD_JAR = "697592460c2ce4bce7cf2424d6331b5bbc5537b3ca16c6ff46d9fe662122b8fa";
+    private static final String NOMAD_AGE = "99f9d8e2d72caa63505f895d890b3fa5ce04ca13b285dd8182eae8b2d2f12037";
+    private static final String NOMAD_ROT = "314ba610e44299fd8abdbe76b607e92a7e87b198969d1cbcbf5ea089d5ef26e4";
+    private static final String NOMAD_HEAT = "356f10a6830434bbcb270b6d797a8587b0bd9ab3d971c5247f2c61b4ff1571a4";
+
+    private static void verifyNomad(ClassLoader loader) throws Exception {
+        var bridge = Class.forName("com.openai.pzcooler.Bridge", false, loader);
+        var main = Class.forName("com.openai.pzcooler.Main", false, loader);
+        var source = AgentSupport.codeSourceJar(bridge);
+        if (bridge.getClassLoader() != loader || main.getClassLoader() != loader
+                || !source.equals(AgentSupport.codeSourceJar(main))
+                || !NOMAD_JAR.equals(AgentSupport.sha256(java.nio.file.Files.readAllBytes(source))))
+            throw new IllegalStateException("Nomadic Living source is not the reviewed 0.1.70 JAR");
+    }
+
     private final Consumer<String> failure;
     private volatile String lastFailure;
     private volatile Map<String,Integer> lastCounts = Map.of();
@@ -53,6 +101,8 @@ public final class FoodTransformer implements ClassFileTransformer {
             if (loader != ClassLoader.getSystemClassLoader())
                 throw new IllegalStateException("Food is not owned by the system loader");
             Rewrite result = rewrite(input);
+            if (NOMAD_AGE.equals(result.originalMethodHashes().get("updateAge(Z)V")))
+                verifyNomad(loader);
             lastCounts = result.counts();
             applications++;
             return result.bytes();
@@ -69,21 +119,37 @@ public final class FoodTransformer implements ClassFileTransformer {
     /** Pure class-file operation for offline audits; does not load a game class. */
     public static Rewrite rewrite(byte[] input) {
         Scan scan = scan(input);
-        for (String key : TARGETS) {
+        String profile = methodProfile(scan);
+        boolean nomad = NOMAD_PROFILE.equals(profile);
+        Map<String,String> expectedProfile = nomad || PZO_PROFILES.contains(profile)
+                ? PZO_EXPECTED : EXPECTED;
+        Set<String> reviewed = TARGETS;
+        if (nomad) {
+            reviewed = new LinkedHashSet<>(TARGETS);
+            reviewed.add("getFoodRotSpeed()F");
+        }
+        for (String key : reviewed) {
             MethodCode code = scan.methods.get(key);
             if (code == null) throw new IllegalArgumentException("Missing reviewed Food method: "+key);
-            int expectedAccess=key.startsWith("shouldPlayCookingSound(")||key.startsWith("updateTemperature(")
+            int expectedAccess=key.equals("getFoodRotSpeed()F")||key.startsWith("shouldPlayCookingSound(")||key.startsWith("updateTemperature(")
                     ||key.startsWith("updateFreezing(")||key.startsWith("isInFridge(") ? Opcodes.ACC_PRIVATE : Opcodes.ACC_PUBLIC;
             if(code.access!=expectedAccess) throw new IllegalArgumentException("Unreviewed Food method access: "+key+" flags="+code.access);
-            String expected = EXPECTED.get(key);
+            String expected = expectedProfile.get(key);
+            if (nomad && key.equals("getFoodRotSpeed()F")) expected = NOMAD_ROT;
+            if (nomad && key.equals("updateAge(Z)V")) expected = NOMAD_AGE;
+            if (nomad && key.equals("updateTemperature()V")) expected = NOMAD_HEAT;
             if (!Objects.equals(expected, code.hash()))
                 throw new IllegalArgumentException("Unreviewed Food method: "+key+" sha256="+code.hash());
         }
         Map<String,Plan> plans = new HashMap<>();
         Map<String,Integer> counts = new TreeMap<>();
-        for (String key : TARGETS) plans.put(key, plan(key, scan.methods.get(key), counts));
+        for (String key : reviewed) plans.put(key, plan(key, scan.methods.get(key), counts, nomad));
         Map<String,Integer> required = Map.of("resolveOutermost",7,"temperature",11,
                 "isPowered",3,"isFridge",1,"poweredForAge",1,"unpluggedForAge",1,"beforeSave",1);
+        if (nomad) {
+            required = new TreeMap<>(required);
+            required.put("nomadRotSpeed",1);
+        }
         if (!counts.equals(required)) throw new IllegalArgumentException("Unexpected reviewed call counts: "+counts);
         ClassReader reader = new ClassReader(input);
         // All replacements have the same stack types/widths. The shortened
@@ -99,14 +165,14 @@ public final class FoodTransformer implements ClassFileTransformer {
         },0);
         byte[] output = writer.toByteArray();
         Scan checked = scan(output);
-        for (String key : TARGETS) {
+        for (String key : reviewed) {
             MethodCode before = scan.methods.get(key), after = checked.methods.get(key);
             if (!after.hash().equals(expectedTransformed(before,plans.get(key))))
                 throw new IllegalStateException("Post-transform instruction audit failed: "+key);
         }
         // Other methods' executable instructions must be bytecode-equivalent.
         for (var entry : scan.methods.entrySet()) {
-            if (!TARGETS.contains(entry.getKey()) && !entry.getValue().hash().equals(checked.methods.get(entry.getKey()).hash()))
+            if (!reviewed.contains(entry.getKey()) && !entry.getValue().hash().equals(checked.methods.get(entry.getKey()).hash()))
                 throw new IllegalStateException("Unrelated method changed: "+entry.getKey());
         }
         return new Rewrite(output,Map.copyOf(counts),fingerprints(input));
@@ -123,8 +189,22 @@ public final class FoodTransformer implements ClassFileTransformer {
         return Collections.unmodifiableMap(result);
     }
 
-    private static Plan plan(String key,MethodCode code,Map<String,Integer> counts) {
+    private static Plan plan(String key,MethodCode code,Map<String,Integer> counts,boolean nomad) {
         Plan p = new Plan();
+        if (nomad && key.equals("getFoodRotSpeed()F")) {
+            // This exact wrapper computes the original game rate first. Keep
+            // the Nomad callback, coalescing only the second fridge multiplier.
+            for (int i=0;i<code.ops.size();i++) {
+                Op op=code.ops.get(i);
+                if (op.kind==Kind.METHOD && op.opcode==Opcodes.INVOKESTATIC
+                        && op.owner.equals("com/openai/pzcooler/Bridge")
+                        && op.name.equals("rotSpeed") && op.desc.equals("(Ljava/lang/Object;F)F")) {
+                    p.calls.put(i,new Hook("nomadRotSpeed",op.desc));
+                    counts.merge("nomadRotSpeed",1,Integer::sum);
+                }
+            }
+            return p;
+        }
         for (int i=0;i<code.ops.size();i++) {
             Op op = code.ops.get(i);
             if (op.kind != Kind.METHOD || op.opcode != Opcodes.INVOKEVIRTUAL) continue;
@@ -141,10 +221,13 @@ public final class FoodTransformer implements ClassFileTransformer {
             if (hook!=null) { p.calls.put(i,new Hook(hook,desc)); counts.merge(hook,1,Integer::sum); }
         }
         if (key.equals("updateAge(Z)V")) {
+            // Byte Buddy saves the advice context and method parameters before
+            // the original body. No other local layout is accepted.
+            int containerSlot = nomad ? 6 : 3;
             // RC1 tests the appliance's unplugged flag before evaluating the square's power.
             // A paid wearable cold container has no world appliance parent.
             for (int i = 1; i + 2 < code.ops.size(); i++) {
-                if (code.ops.get(i - 1).isVar(Opcodes.ALOAD,3)
+                if (code.ops.get(i - 1).isVar(Opcodes.ALOAD,containerSlot)
                         && code.ops.get(i).isCall(CONTAINER,"getParent","()Lzombie/iso/IsoObject;")
                         && code.ops.get(i + 1).isCall("zombie/iso/IsoObject","isUnplugged","()Z")
                         && code.ops.get(i + 2).kind == Kind.JUMP && code.ops.get(i + 2).opcode == Opcodes.IFNE) {
@@ -159,8 +242,8 @@ public final class FoodTransformer implements ClassFileTransformer {
             for (int i=0;i+6<code.ops.size();i++) {
                 Op a=code.ops.get(i),b=code.ops.get(i+1),c=code.ops.get(i+2),d=code.ops.get(i+3),
                    e=code.ops.get(i+4),f=code.ops.get(i+5),g=code.ops.get(i+6);
-                if (a.isVar(Opcodes.ALOAD,3) && b.isCall(CONTAINER,"getSourceGrid","()L"+SQUARE+";")
-                        && c.kind==Kind.JUMP && c.opcode==Opcodes.IFNULL && d.isVar(Opcodes.ALOAD,3)
+                if (a.isVar(Opcodes.ALOAD,containerSlot) && b.isCall(CONTAINER,"getSourceGrid","()L"+SQUARE+";")
+                        && c.kind==Kind.JUMP && c.opcode==Opcodes.IFNULL && d.isVar(Opcodes.ALOAD,containerSlot)
                         && e.isCall(CONTAINER,"getSourceGrid","()L"+SQUARE+";")
                         && f.isCall(SQUARE,"haveElectricity","()Z") && g.kind==Kind.JUMP
                         && g.opcode==Opcodes.IFEQ && c.label==g.label) {
@@ -170,7 +253,20 @@ public final class FoodTransformer implements ClassFileTransformer {
                         if (label>i && label<=i+6) throw new IllegalArgumentException("Branch enters removed power condition");
                     for (int pos : code.framePositions)
                         if (pos>i && pos<=i+6) throw new IllegalArgumentException("Frame inside removed power condition");
-                    if (!code.catches.isEmpty()) throw new IllegalArgumentException("Unexpected updateAge exception handlers");
+                    if (nomad) {
+                        // Preserve Bridge.end on both exits. None of the handler
+                        // boundaries may enter the power condition being shortened.
+                        if (code.catches.size() != 1)
+                            throw new IllegalArgumentException("Nomad age wrapper missing");
+                        Catch tail = code.catches.get(0);
+                        if (!"java/lang/Throwable".equals(tail.type)
+                                || code.position(tail.start) >= i
+                                || code.position(tail.end) <= i+6
+                                || code.position(tail.handler) < code.position(tail.end))
+                            throw new IllegalArgumentException("Unreviewed Nomad age wrapper");
+                    } else if (!code.catches.isEmpty()) {
+                        throw new IllegalArgumentException("Unexpected updateAge exception handlers");
+                    }
                     p.calls.put(i+1,new Hook("poweredForAge","(L"+CONTAINER+";)Z"));
                     p.jumpChanges.put(i+2,Opcodes.IFEQ);
                     for (int skip=i+3;skip<=i+6;skip++) p.skips.add(skip);

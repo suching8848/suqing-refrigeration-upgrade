@@ -17,6 +17,19 @@ public final class NativeHooks {
         return cold == null ? original : cold;
     }
 
+    // Referenced only by the verified Nomadic Living + PZO transform. Keep
+    // its interval history, coolant use and normal container rates unchanged.
+    // The native wearable path already applied the sandbox fridge multiplier.
+    public static float nomadRotSpeed(Object item, float base) {
+        float adjusted = com.openai.pzcooler.Bridge.rotSpeed(item, base);
+        if (adjusted != base && item instanceof Food food && NativeRuntime.isCoolingEnabled()
+                && NativeRuntime.coldContainer(food.getContainer()) != null
+                && !NativeColdEligibility.hasEffectiveNativeCold(food.getOutermostContainer())) {
+            return base;
+        }
+        return adjusted;
+    }
+
     public static float temperature(ItemContainer container) {
         return NativeRuntime.coldContainer(container) == null ? container.getTemperature() : 0.2f;
     }

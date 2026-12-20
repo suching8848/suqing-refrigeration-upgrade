@@ -2,6 +2,20 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-20
+
+[1.0.0-rc.2-perf.8+chain.9](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [Release verification](publishing/42.23.0-3832223788.json)
+
+Display revision chain-9 supports CleanUI 2.10.10, Pinyin 1.1.2 and Inventory Transfer 1.3.0. The Java performance patch remains optional.
+
+[0.1.0-rc.4](https://steamcommunity.com/sharedfiles/filedetails/?id=3834960443) · [Release verification](publishing/42.23.0-3834960443.json)
+
+Optional native backend 0.1.0-rc.4 adds compatibility with Nomadic Living 0.1.70. Requires Refrigeration Upgrades perf.8 and ZombieBuddy 2.3.4. Reapprove the JAR and restart. Unsupported configurations retain Lua.
+
+Verified the anonymous Steam download file by file. Offline checks passed. In-game testing is pending. Get the complete runtime from the Workshop. [Branch manifest](publishing/branches-42.23.0.json)
+
+## Earlier releases and usage notes
+
 ## B42.23.0 · 2026-12-15
 
 [3832223788 · 1.0.0-rc.2-perf.8+b42.23.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [SHA-256](publishing/42.23.0-3832223788.json)

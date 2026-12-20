@@ -1,16 +1,36 @@
 {
   "app_id": 108600,
   "workshop_id": "3834960443",
-  "version": "0.1.0-rc.2+b42.23.0",
-  "workshop_manifest": "4924178279503343009",
-  "content_tree_sha256": "0c51d03fc6c6e6d783e317f52aefbebbe5e8551a27190710038e0b5288a2328b",
+  "version": "0.1.0-rc.4",
+  "workshop_manifest": "3483869633627740783",
+  "content_tree_sha256": "fb40e7adf7562234a2344380dd852f3c9ba790ec99e5ee3b44fd276d6dd6a3ef",
   "mod_versions": {
-    "SuQingRefrigerationNative_4221": "0.1.0-rc.2"
+    "SuQingRefrigerationNative_4221": "0.1.0-rc.4"
   },
-  "content_bytes": 117867,
+  "content_bytes": 114358,
   "content_file_count": 5,
-  "verified_at_bjt": "2026-12-15 00:30:35",
-  "published_at_bjt": "2026-12-15 00:29:41",
+  "verified_at_bjt": "2026-12-20T12:28:20+08:00",
+  "published_at_bjt": "2026-12-20T12:20:57+08:00",
   "anonymous_download_matches": true,
-  "in_game_tested": false
+  "in_game_tested": false,
+  "previous_workshop_manifest": "4924178279503343009",
+  "changed_mod_ids": [
+    "SuQingRefrigerationNative_4221"
+  ],
+  "changed_files": [
+    "mods/SuQingRefrigerationNative_4221/42.23/media/java/client/SuQingRefrigerationNative.jar",
+    "mods/SuQingRefrigerationNative_4221/42.23/mod.info"
+  ],
+  "added_mod_ids": [],
+  "workshop_description_sha256": "66d3dd2a96b33a24132a2af75e9ea1342667dca2452d87c7af657ed291dd88a4",
+  "offline_tests": {
+    "lua_compilation": true,
+    "json_parsing": true
+  },
+  "java": {
+    "SuQingRefrigerationNative_4221": {
+      "jar_sha256": "0fbd86dfd7f6fac22dbbbe4de88f486fd1ebd0221a66e7c340f0ad3e4bdf8212",
+      "reproduced_classes": 25
+    }
+  }
 }
