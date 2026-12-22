@@ -1,28 +1,27 @@
 {
   "app_id": 108600,
   "workshop_id": "3832223788",
-  "version": "1.0.0-rc.2-perf.8+chain.9",
-  "workshop_manifest": "5783591809853405749",
-  "content_tree_sha256": "a435f80511f5b3ecf6cdab11505722a3bdd1a2a4ac2a2a8c12a2a08ec7052bae",
+  "version": "1.0.0-rc.2-perf.8+chain.10",
+  "workshop_manifest": "2550701865703477098",
+  "content_tree_sha256": "3722091b08ff552459442d06db75c4c7ad24c981bffed8a694a553f19872a17b",
   "mod_versions": {
     "SuQingRefrigerationUpgrade_4221": "1.0.0-rc.2-perf.8"
   },
-  "content_bytes": 1293017,
+  "content_bytes": 1293618,
   "content_file_count": 54,
-  "verified_at_bjt": "2026-12-20T12:25:33+08:00",
-  "published_at_bjt": "2026-12-20T12:20:49+08:00",
+  "verified_at_bjt": "2026-12-23 01:13:11",
+  "published_at_bjt": "2026-12-23T01:11:34+08:00",
   "anonymous_download_matches": true,
   "in_game_tested": false,
-  "previous_workshop_manifest": "1633775632287307620",
+  "previous_workshop_manifest": "5783591809853405749",
   "changed_mod_ids": [
     "SuQingRefrigerationUpgrade_4221"
   ],
   "changed_files": [
-    "mods/SuQingRefrigerationUpgrade_4221/42.23/media/lua/client/SuQingRefrigeration_Display.lua",
-    "mods/SuQingRefrigerationUpgrade_4221/42.23/mod.info"
+    "mods/SuQingRefrigerationUpgrade_4221/42.23/media/lua/client/SuQingRefrigeration_Display.lua"
   ],
   "added_mod_ids": [],
-  "workshop_description_sha256": "42b12bf75dcbeb31ff439b61923c97ee531f7ccd6750e2b6e718159ee9dd502c",
+  "workshop_description_sha256": "be1c140f24d5045e1cbcd968b0c34d7d308d223588965b59ee25c3bad5bf5b7e",
   "offline_tests": {
     "lua_compilation": true,
     "json_parsing": true

@@ -1,6 +1,6 @@
 [b]B42.23.0 · 单人 / Single-player[/b]
-冷藏显示更新至 chain-9，适配 CleanUI 2.10.10、拼音搜索 1.1.2 和批量转移优化 1.3.0。Java 性能补丁仍为可选项。
-Display revision chain-9 supports CleanUI 2.10.10, Pinyin 1.1.2 and Inventory Transfer 1.3.0. The Java performance patch remains optional.
+冷藏显示 chain-10 适配 CleanUI 2.11.0、搜索增强 0.1.4-rc.10 和融合物品栏修复 1.0.9。未知绘制回调仍即时结算。冷藏倍率、计时和可选 Java 配套不变。
+Display revision chain-10 supports CleanUI 2.11.0, Search Enhancement 0.1.4-rc.10 and UI Interaction Fixes 1.0.9. Unrecognized drawing callbacks still update immediately. Cooling rates, timers and the optional Java companion are unchanged.
 
 [h1]蘇清的冷藏升级 / Refrigeration Upgrades[/h1]
 为标准可穿戴容器安装永久冷藏，保留原容量、减重、自重、外观、液体组件和收纳规则。食物不会返鲜；已有改造、开关和付款记录继续使用。
@@ -28,6 +28,3 @@ Lua spoilage defaults to20%, configurable0–100%; ambient cooling takes roughly
 
 Mod ID: SuQingRefrigerationUpgrade_4221
 Source: https://github.com/suching8848/suqing-refrigeration-upgrade
-
-冷藏显示链更新至 deferred-render-chain-7，支持 CleanUI 2.10.8。
-The deferred-render-chain-7 display update supports CleanUI 2.10.8.

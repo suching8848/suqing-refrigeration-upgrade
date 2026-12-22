@@ -2,6 +2,16 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-23
+
+[1.0.0-rc.2-perf.8+chain.10](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [Release checks](publishing/42.23.0-3832223788.json)
+
+Display revision chain-10 supports CleanUI 2.11.0, Search Enhancement 0.1.4-rc.10 and UI Interaction Fixes 1.0.9. Unrecognized drawing callbacks still update immediately. Cooling rates, timers and the optional Java companion are unchanged.
+
+Offline checks passed. Every file matched the anonymous Steam download. In-game testing is pending.
+
+## Earlier releases and usage notes
+
 ## B42.23.0 · 2026-12-20
 
 [1.0.0-rc.2-perf.8+chain.9](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [Release verification](publishing/42.23.0-3832223788.json)

@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 1.0.0-rc.2-perf.8+chain.10 · 2026-12-23
+
+冷藏显示 chain-10 适配 CleanUI 2.11.0、搜索增强 0.1.4-rc.10 和融合物品栏修复 1.0.9。未知绘制回调仍即时结算。冷藏倍率、计时和可选 Java 配套不变。
+
+Display revision chain-10 supports CleanUI 2.11.0, Search Enhancement 0.1.4-rc.10 and UI Interaction Fixes 1.0.9. Unrecognized drawing callbacks still update immediately. Cooling rates, timers and the optional Java companion are unchanged.
+
 ## 1.0.0-rc.2-perf.8 · 2026-11-30
 
 冷藏显示链更新至 deferred-render-chain-7，支持 CleanUI 2.10.8。

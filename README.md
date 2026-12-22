@@ -2,6 +2,16 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-23
+
+[1.0.0-rc.2-perf.8+chain.10](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [发布核验](publishing/42.23.0-3832223788.json)
+
+冷藏显示 chain-10 适配 CleanUI 2.11.0、搜索增强 0.1.4-rc.10 和融合物品栏修复 1.0.9。未知绘制回调仍即时结算。冷藏倍率、计时和可选 Java 配套不变。
+
+已核对离线测试及 Steam 匿名下载文件。实际游戏表现待验证。
+
+## 以往发布与使用说明
+
 ## B42.23.0 · 2026-12-20
 
 [1.0.0-rc.2-perf.8+chain.9](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223788) · [发布核验](publishing/42.23.0-3832223788.json)

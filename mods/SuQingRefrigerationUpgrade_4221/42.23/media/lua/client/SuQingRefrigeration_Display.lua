@@ -7,7 +7,7 @@ C.Display=C.Display or {}
 local D=C.Display
 if D.loaded then return D end
 D.loaded=true
-D.compatRevision="deferred-render-chain-9"
+D.compatRevision="deferred-render-chain-10"
 D.enabled=false
 D.attempted=false
 D.normalTicks=0
@@ -75,10 +75,14 @@ local reviewedCleanUI4222 = {
         proximityLine=236, searchLine=376, orderingLine=406, readingLine=224, baseLine=5766},
 }
 
--- B42.23 CleanUI 2.10.10. Pinyin 1.1.2 only changes recipe matching.
+-- Build 42.23.0. Keep the old pair available during a coordinated rollback.
+local currentChain={proximity="1.0.9", search="0.1.4-rc.10",
+    proximityLine=236, searchLine=376, orderingLine=410, readingLine=224, baseLine=5766}
+-- Pinyin 1.1.2 only changes recipe matching.
 -- Transfer 1.3.0 moves the renderer but still delegates draws and restores dirty state.
 local reviewedPinyin = {["1.1.1"]=true, ["1.1.2"]=true}
 local reviewedTransfer = {["1.2.8"]=456, ["1.3.0"]=585}
+local currentTransfer = {["1.3.0"]=586}
 
 local function reviewedRenderer(fn)
     if type(fn)~="function" or type(getFilenameOfClosure)~="function"
@@ -107,7 +111,14 @@ local function reviewedRenderer(fn)
     end)
     if not ok then return nil,"active UI metadata unavailable" end
     local cleanVersion=clean and version("CleanUI") or nil
-    local chain=newer and cleanVersion=="2.10.10" and reviewedCleanUI4222[cleanVersion] or nil
+    local chain
+    if newer and cleanVersion=="2.11.0" then
+        chain=currentChain
+    elseif newer and cleanVersion=="2.10.10" then
+        local prior=reviewedCleanUI4222[cleanVersion]
+        chain=(version("SuQingUIInteractionFixes")==prior.proximity
+            or version("SuQingSearchEnhancement")==prior.search) and prior or currentChain
+    end
     if newer and not clean then return nil,"B42.23.0 renderer outside reviewed CleanUI chain" end
     if clean and ((newer and not chain) or (not newer and cleanVersion~="2.10.4")) then
         return nil,"unsupported CleanUI version"
@@ -116,7 +127,8 @@ local function reviewedRenderer(fn)
     local hasReadingCallback=chain and chain.readingLine~=nil
     local cleanBranch=newer and "42.23" or "42.19"
     local performanceVersion=newer and version("Codex_InventoryTransferPerformance_4221") or "1.2.2"
-    local performanceLine=newer and reviewedTransfer[performanceVersion] or nil
+    local transferLines=cleanVersion=="2.11.0" and currentTransfer or reviewedTransfer
+    local performanceLine=newer and transferLines[performanceVersion] or nil
     local proximityVersion=chain and chain.proximity or "1.0.1"
     local searchVersion=chain and chain.search or "0.1.1"
     if newer and (CleanUI_SnakeUtilsRenderCompatInstalled
@@ -132,7 +144,7 @@ local function reviewedRenderer(fn)
     local reviewedDirs={}
     for _,entry in ipairs({{"CleanUI",cleanVersion,cleanBranch},
         {"PinyinSearch_SafeSources_4221_LocalFix",newer and reviewedPinyin or "1.1.1","42.23"},
-        {"Codex_InventoryTransferPerformance_4221",newer and reviewedTransfer or performanceVersion,"42.23"},
+        {"Codex_InventoryTransferPerformance_4221",newer and transferLines or performanceVersion,"42.23"},
         {"NeatUI_Equipment","1.0.2","42.20"},
         {"SuQingUIInteractionFixes",proximityVersion,"42.23"},
         {"SuQingSearchEnhancement",searchVersion,"42.23"}})do

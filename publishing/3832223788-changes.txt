@@ -1,4 +1,4 @@
-1.0.0-rc.2-perf.8+chain.9 · B42.23.0
-冷藏显示更新至 chain-9，适配 CleanUI 2.10.10、拼音搜索 1.1.2 和批量转移优化 1.3.0。Java 性能补丁仍为可选项。
-Display revision chain-9 supports CleanUI 2.10.10, Pinyin 1.1.2 and Inventory Transfer 1.3.0. The Java performance patch remains optional.
-离线检查通过，实机待验。 / Offline checks passed. In-game testing pending.
+1.0.0-rc.2-perf.8+chain.10 · B42.23.0
+冷藏显示 chain-10 适配 CleanUI 2.11.0、搜索增强 0.1.4-rc.10 和融合物品栏修复 1.0.9。未知绘制回调仍即时结算。冷藏倍率、计时和可选 Java 配套不变。
+Display revision chain-10 supports CleanUI 2.11.0, Search Enhancement 0.1.4-rc.10 and UI Interaction Fixes 1.0.9. Unrecognized drawing callbacks still update immediately. Cooling rates, timers and the optional Java companion are unchanged.
+离线验证通过，游戏内待验。 / Offline checks passed. In-game testing pending.
